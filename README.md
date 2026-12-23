@@ -1,58 +1,49 @@
+# 👥 Employee Analysis — Power BI
 
-# Employee Analysis Dashboard
+**Who works here, how old are they, and how long have they stayed?**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Build: Passing](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-[![Power BI: Ready](https://img.shields.io/badge/Power%20BI-ready-yellow.svg)]()
+A one-page HR overview of 135 employees across administration, warehouse, customer service and sales.
 
-Analyze employee data with Python and Power BI.
+> All names and data are **fictitious** test data.
 
----
+![Dashboard](dashboard.png)
 
-## Table of Contents
+## What it shows
 
-- [Features](#features)
-- [Quick Start](#quick-start)
-- [DAX Formulas & Explanations](#dax-formulas--explanations)
-- [Suggested Visuals](#suggested-visuals)
+- **Warehouse is the largest department:** 80 of 135 employees (59 %)
+- **A generation shift is coming:** 30 of the 80 warehouse employees (38 %) are aged 50–59
+- **Tenure:** years in the company per department, from under 1 year to 16–20 years
+- **Blue vs. white collar:** 59 % / 41 %
 
----
+## Files
 
-## Features
-- Calculates age, tenure, department, and collar type
-- Visualizes distributions (age, tenure, department, collar type)
-- Exports enhanced data for Power BI
+| File | Content |
+|---|---|
+| [employee-analysis-dashboard.pdf](employee-analysis-dashboard.pdf) | The dashboard as PDF |
+| [employee-analysis_dataset.xlsx](employee-analysis_dataset.xlsx) | Name, birthday, start date and position |
 
----
+<details>
+<summary>DAX used</summary>
 
-# DAX Formulas & Explanations
-
-## Age:
+```dax
 Age = DATEDIFF('Employees'[Birthday], TODAY(), YEAR)
-Years between birthday and today
 
-## Tenure:
 YearsInCompany = DATEDIFF('Employees'[StartDate], TODAY(), DAY) / 365
-Days between start date and today, divided by 365
 
-## Tenure Group:
-YearsInCompanyGroup = SWITCH(TRUE(), ...)
-Groups tenure into ranges (e.g., "1-5 years")
-
-## Collar Type:
 CollarType = IF('Employees'[Position] = "Warehouse", "Blue-Collar", "White-Collar")
-Classifies by position
 
-## Department/Collar Counts:
-Count ... = CALCULATE(COUNTROWS('Employees'), ...)
-Counts employees by department or collar type
-
-## Averages:
 Average Age = AVERAGEX('Employees', [Age])
-Average YearsInCompany = AVERAGEX('Employees', [YearsInCompany])
-Calculates averages
 
-## Department Percentage:
-Percent by Department = DIVIDE(COUNTROWS('Employees'), CALCULATE(COUNTROWS('Employees'), ALL('Employees')), 0)
-Percentage of employees per department
+Percent by Department =
+DIVIDE(
+    COUNTROWS('Employees'),
+    CALCULATE(COUNTROWS('Employees'), ALL('Employees')),
+    0
+)
+```
+
+</details>
+
+## Author
+
+**Michael Schannong** · [LinkedIn](https://www.linkedin.com/in/schannong)
