@@ -6,7 +6,7 @@ A one-page HR overview of 135 employees across administration, warehouse, custom
 
 > All names and data are **fictitious** test data.
 
-![Dashboard](dashboard.png)
+![Dashboard](dashboard/dashboard.png)
 
 ## What it shows
 
@@ -15,12 +15,22 @@ A one-page HR overview of 135 employees across administration, warehouse, custom
 - **Tenure:** years in the company per department, from under 1 year to 16–20 years
 - **Blue vs. white collar:** 59 % / 41 %
 
+## Mappestruktur
+
+| Folder | Content |
+|---|---|
+| `data/` | Source data (fictitious) |
+| `dashboard/` | Dashboard as PDF and image |
+| `notebooks/` | Python notebooks, starting with `00_oversigt.ipynb` |
+
 ## Files
 
 | File | Content |
 |---|---|
-| [employee-analysis-dashboard.pdf](employee-analysis-dashboard.pdf) | The dashboard as PDF |
-| [employee-analysis_dataset.xlsx](employee-analysis_dataset.xlsx) | Name, birthday, start date and position |
+| [dashboard/employee-analysis-dashboard.pdf](dashboard/employee-analysis-dashboard.pdf) | The dashboard as PDF |
+| [data/employee-analysis_dataset.xlsx](data/employee-analysis_dataset.xlsx) | Name, birthday, start date and position |
+
+Start with [notebooks/00_oversigt.ipynb](notebooks/00_oversigt.ipynb) to check the data against the numbers above.
 
 <details>
 <summary>DAX used</summary>
