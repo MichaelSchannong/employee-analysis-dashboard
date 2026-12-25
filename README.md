@@ -21,16 +21,23 @@ A one-page HR overview of 135 employees across administration, warehouse, custom
 |---|---|
 | `data/` | Source data (fictitious) |
 | `dashboard/` | Dashboard as PDF and image |
-| `notebooks/` | Python notebooks, starting with `00_oversigt.ipynb` |
+| `notebooks/` | Python notebooks, run in order: `00_oversigt.ipynb` (overview), `01_rens_data.ipynb` (clean data), `02_analyse.ipynb` (analysis and comparison with the PDF) |
 
 ## Files
 
 | File | Content |
 |---|---|
 | [dashboard/employee-analysis-dashboard.pdf](dashboard/employee-analysis-dashboard.pdf) | The dashboard as PDF |
-| [data/employee-analysis_dataset.xlsx](data/employee-analysis_dataset.xlsx) | Name, birthday, start date and position |
+| [data/employee-analysis_dataset.xlsx](data/employee-analysis_dataset.xlsx) | Raw data: name, birthday, start date and position. Not changed. |
+| [data/employee-analysis_clean.csv](data/employee-analysis_clean.csv) | Cleaned data made by `01_rens_data.ipynb`, with age, tenure and a check flag for start dates before age 16 |
 
 Start with [notebooks/00_oversigt.ipynb](notebooks/00_oversigt.ipynb) to check the data against the numbers above.
+
+## Notes from the analysis
+
+- The PDF does not fully match the current data. Administration has one person difference in age groups, and the split between under 1 year and 1–5 years in tenure differs. The total under 6 years matches. Refresh the dashboard before using it for decisions.
+- 17 employees have a start date before age 16. 12 of them work in the warehouse. Check their start dates before using tenure figures.
+- Warehouse is the department to watch: 30 of 80 are aged 50–59, so they reach 60 within ten years if they stay.
 
 <details>
 <summary>DAX used</summary>
