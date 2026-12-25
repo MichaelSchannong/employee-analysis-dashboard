@@ -57,7 +57,7 @@ Since age only increases over time, a dashboard built on an earlier date should 
 - 17 employees have a start date before age 16, and 12 of them work in the warehouse. Their start dates should be checked before tenure figures are used.
 - Small groups can identify individuals. Sales has 15 employees, so results by age group and department should be shown only in aggregate.
 
-## Mappestruktur
+## Folder structure
 
 | Folder | Content |
 |---|---|
