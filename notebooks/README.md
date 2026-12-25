@@ -1,44 +1,44 @@
 # Notebooks
 
-Denne mappe indeholder analysen af medarbejderdata. Notebooks kører i rækkefølgen 00, 01, 02.
+This folder contains the analysis of the employee data. Run the notebooks in order: 00, 01, 02.
 
-## Filer
+## Files
 
-| Fil | Formål | Input | Output |
+| File | Purpose | Input | Output |
 |---|---|---|---|
-| `00_oversigt.ipynb` | Viser mappestrukturen og tjekker, at filerne findes | Alle mapper | Ingen |
-| `01_rens_data.ipynb` | Indlæser Excel-filen, tjekker kvaliteten og renser data | `data/employee-analysis_dataset.xlsx` | `data/employee-analysis_clean.csv` (135 rækker) |
-| `02_analyse.ipynb` | Analyserer alder, anciennitet og stilling, og sammenligner med dashboardet | `data/employee-analysis_clean.csv` | Tabeller i notebooken. Ingen filer. |
+| `00_oversigt.ipynb` | Overview: shows the folder structure and checks that the files exist | All folders | None |
+| `01_rens_data.ipynb` | Loads the Excel file, checks the quality and cleans the data | `data/employee-analysis_dataset.xlsx` | `data/employee-analysis_clean.csv` (135 rows) |
+| `02_analyse.ipynb` | Analyses age, tenure and department, and compares the results with the dashboard | `data/employee-analysis_clean.csv` | Tables in the notebook. No files. |
 
-Rådata i `data/employee-analysis_dataset.xlsx` ændres ikke.
+The raw data in `data/employee-analysis_dataset.xlsx` is never changed.
 
-## Kørsel
+## How to run
 
-1. Installer pakker: `pip install pandas openpyxl`
-2. Kør notebooks fra mappen `notebooks/`, så stien til `data/` findes.
-3. Kør `01_rens_data.ipynb` før `02_analyse.ipynb`, da analysen læser den rensede fil.
+1. Install the packages: `pip install pandas openpyxl`
+2. Run the notebooks from the `notebooks/` folder, so the path to `data/` resolves.
+3. Run `01_rens_data.ipynb` before `02_analyse.ipynb`, because the analysis reads the cleaned file.
 
-## Resultater fra analysen
+## Results from the analysis
 
-- 135 medarbejdere: Lager 80 (59,3 %), Kundeservice 20, Administration 20 og Salg 15.
-- Lager er den ældste afdeling. Medianalderen er 46 år, mod 35 i Administration og Kundeservice.
-- 30 af 80 på lager (37,5 %) er 50–59 år, og 32 (40 %) er 50 år eller ældre.
-- Kundeservice har 7 af 20 (35 %) over 50 år. Salg har ingen i 50–59 år.
-- Anciennitet på lager: 28 med 11–15 år, 27 med 6–10 år, 17 med 1–5 år og 8 med 16–20 år.
+- 135 employees: warehouse 80 (59.3 %), customer service 20, administration 20 and sales 15.
+- The warehouse is the oldest department. The median age is 46, against 35 in administration and customer service.
+- 30 of the 80 warehouse employees (37.5 %) are aged 50–59, and 32 (40 %) are 50 or older.
+- Customer service has 7 of 20 (35 %) aged 50 or older. Sales has nobody aged 50–59.
+- Tenure in the warehouse: 28 with 11–15 years, 27 with 6–10 years, 17 with 1–5 years and 8 with 16–20 years.
 
-## Sammenligning med dashboardet
+## Comparison with the dashboard
 
-`02_analyse.ipynb` sammenligner tallene med værdier aflæst fra dashboardets PDF. Der er to forskelle:
+`02_analyse.ipynb` compares the figures with values read from the dashboard PDF by hand. There are two differences:
 
-- Administration har én person mere i 20–29 år og én mindre i 30–39 år.
-- Opdelingen mellem "under 1 år" og "1–5 år" i anciennitet stemmer ikke. Den samlede gruppe under 6 år stemmer.
+- Administration has one more person aged 20–29 and one fewer aged 30–39.
+- The split between "under 1 year" and "1–5 years" in tenure does not match. The total under 6 years matches.
 
-Dashboardet bør opdateres fra den rensede data, før det bruges til beslutninger.
+The dashboard should be updated from the cleaned data before it is used for decisions.
 
-## Begrænsninger
+## Limitations
 
-- Datasættet er fiktivt.
-- Der er ingen løn- eller kønsdata, så lige løn og ligestilling kan ikke analyseres.
-- Alder og anciennitet beregnes ud fra dagens dato, så tallene ændrer sig over tid.
-- 17 medarbejdere har en startdato før 16 års alder. 12 af dem er på lager. Startdatoerne bør tjekkes.
-- PDF-værdierne er aflæst manuelt fra en roteret PDF og står som faste tal i notebooken.
+- The dataset is fictitious.
+- There is no pay, gender or leave data, so equal pay and gender balance cannot be analysed.
+- Age and tenure are calculated from today's date, so the figures change over time.
+- 17 employees have a start date before age 16. 12 of them are in the warehouse. The start dates should be checked.
+- The PDF values are read by hand from a rotated PDF and are stored as fixed numbers in the notebook.
