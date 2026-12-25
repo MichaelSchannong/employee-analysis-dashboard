@@ -63,6 +63,7 @@ Since age only increases over time, a dashboard built on an earlier date should 
 |---|---|
 | `data/` | Source data and the cleaned CSV (fictitious) |
 | `dashboard/` | Dashboard image |
+| `SQL/` | SQL cleaning script (`oprydning.sql`) and notebook (`01_oprydning_sql.ipynb`) that repeats the Python cleaning in SQLite and checks the result against the CSV |
 | `notebooks/` | Python notebooks, run in order: `00_oversigt.ipynb` (overview), `01_rens_data.ipynb` (clean data), `02_analyse.ipynb` (analysis and comparison with the dashboard). See [notebooks/README.md](notebooks/README.md) for inputs, outputs and how to run them. |
 
 ## Files
