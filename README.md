@@ -27,7 +27,6 @@ A one-page HR overview of 135 employees across administration, warehouse, custom
 
 | File | Content |
 |---|---|
-| [dashboard/employee-analysis-dashboard.pdf](dashboard/employee-analysis-dashboard.pdf) | The dashboard as PDF |
 | [data/employee-analysis_dataset.xlsx](data/employee-analysis_dataset.xlsx) | Raw data: name, birthday, start date and position. Not changed. |
 | [data/employee-analysis_clean.csv](data/employee-analysis_clean.csv) | Cleaned data made by `01_rens_data.ipynb`, with age, tenure and a check flag for start dates before age 16 |
 
